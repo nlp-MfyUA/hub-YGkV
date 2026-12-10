@@ -1,0 +1,6 @@
+openai-agents
+pydantic
+pypdf
+fastapi>=0.100
+uvicorn[standard]>=0.23
+websockets>=15,<17
