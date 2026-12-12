@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+data/runtime_config.json
+data/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log

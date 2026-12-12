@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>购物助手</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- 左侧可折叠导航菜单（默认展开） -->
+    <aside id="sidebar" class="sidebar" aria-label="主导航栏">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7h10l1 9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1L5 7Z"></path>
+              <path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>购物助手</h1>
+            <span class="brand-sub">在线购物客服</span>
+          </div>
+        </div>
+        <button
+          id="btnToggleSidebar"
+          class="icon-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="sidebar"
+          title="折叠菜单"
+        >
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect>
+            <line x1="7.5" y1="3.5" x2="7.5" y2="16.5"></line>
+            <polyline class="chevron-icon" points="13 8 10.5 10 13 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" role="tablist" aria-orientation="vertical" aria-label="功能菜单">
+        <button
+          id="tabChat"
+          class="nav-item active"
+          role="tab"
+          aria-selected="true"
+          data-view="chat"
+          title="在线咨询"
+        >
+          <svg class="nav-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5A2.5 2.5 0 0 1 13.5 13H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z"></path>
+          </svg>
+          <span class="nav-label">在线咨询</span>
+        </button>
+
+        <button
+          id="tabConfig"
+          class="nav-item"
+          role="tab"
+          aria-selected="false"
+          data-view="config"
+          title="助手设置"
+        >
+          <svg class="nav-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <circle cx="7" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <circle cx="13" cy="10" r="2" fill="currentColor"></circle>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+            <circle cx="8" cy="14" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="nav-label">助手设置</span>
+          <span id="dirtyDot" class="dirty-dot hidden" title="有未保存的更改"></span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle" class="page-title">购物助手</h2>
+          <span id="pageSubtitle" class="page-subtitle">售前咨询 · 售后服务 · 物流配送 · 退换货</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btnNewChat" class="btn btn-subtle" type="button">新对话</button>
+        </div>
+      </header>
+
+      <!-- 视图一：消费者在线咨询 -->
+      <main id="viewChat" class="view-panel active">
+        <div id="chatScroll" class="chat-scroll">
+          <div class="chat-container">
+            <section id="emptyState" class="empty-state">
+              <div class="welcome-card">
+                <div class="welcome-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8h12l1.2 11.5a1.2 1.2 0 0 1-1.2 1.3H6a1.2 1.2 0 0 1-1.2-1.3L6 8Z"></path>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                  </svg>
+                </div>
+                <div class="welcome-copy">
+                  <h2>您好，我是您的购物助手</h2>
+                  <p>无论您在挑选商品、追踪快递，还是遇到使用故障或退换货问题，都可以直接向我提问。</p>
+                  <div class="service-tags">
+                    <span class="service-tag tag-presale">售前咨询</span>
+                    <span class="service-tag tag-aftersale">售后服务</span>
+                    <span class="service-tag tag-logistics">物流配送</span>
+                    <span class="service-tag tag-return_exchange">退换货服务</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sample-title">您可以试着这样问</div>
+              <div class="sample-grid">
+                <button class="sample-btn" type="button" data-prompt="这件羽绒服充绒量多少？172cm 65kg 穿 M 还是 L 更合适？">
+                  <span class="sample-kind kind-presale">售前咨询</span>
+                  <span class="sample-text">这件羽绒服充绒量多少？172cm 65kg 穿 M 还是 L 更合适？</span>
+                </button>
+                <button class="sample-btn" type="button" data-prompt="刚收到的咖啡机开机报错 E03，这种情况先怎么排查还是直接走保修？">
+                  <span class="sample-kind kind-aftersale">售后服务</span>
+                  <span class="sample-text">刚收到的咖啡机开机报错 E03，这种情况先怎么排查还是直接走保修？</span>
+                </button>
+                <button class="sample-btn" type="button" data-prompt="顺丰快递卡在广州中转站三天没更新了，该怎么催件和申请延迟补偿？">
+                  <span class="sample-kind kind-logistics">物流配送</span>
+                  <span class="sample-text">顺丰快递卡在广州中转站三天没更新了，该怎么催件和申请延迟补偿？</span>
+                </button>
+                <button class="sample-btn" type="button" data-prompt="拆封试穿后发现尺码不合适，吊牌还在，走七天无理由退货有运费险吗？">
+                  <span class="sample-kind kind-return_exchange">退换货</span>
+                  <span class="sample-text">拆封试穿后发现尺码不合适，吊牌还在，走七天无理由退货有运费险吗？</span>
+                </button>
+                <button class="sample-btn" type="button" data-prompt="收到的玻璃杯碎了一个，我想直接申请退货退款。">
+                  <span class="sample-kind kind-return_exchange">破损退赔</span>
+                  <span class="sample-text">收到的玻璃杯碎了一个，我想直接申请退货退款。</span>
+                </button>
+                <button class="sample-btn" type="button" data-prompt="为什么夏天的晚霞经常呈现橙红色？">
+                  <span class="sample-kind kind-unknown">非购物提问</span>
+                  <span class="sample-text">为什么夏天的晚霞经常呈现橙红色？</span>
+                </button>
+              </div>
+            </section>
+
+            <div id="messageList" class="message-list"></div>
+          </div>
+        </div>
+
+        <footer class="composer-wrap">
+          <form id="chatForm" class="composer">
+            <textarea
+              id="chatInput"
+              rows="1"
+              placeholder="请输入您的购物问题，Enter 发送，Shift + Enter 换行..."
+              autocomplete="off"
+            ></textarea>
+            <div class="composer-actions">
+              <button id="btnStop" class="btn btn-danger hidden" type="button">停止</button>
+              <button id="btnSend" class="btn btn-primary" type="submit">发送</button>
+            </div>
+          </form>
+        </footer>
+      </main>
+
+      <!-- 视图二：助手设置页（后台管理使用） -->
+      <main id="viewConfig" class="view-panel">
+        <div class="config-scroll">
+          <div class="config-container">
+            <div class="config-header">
+              <div>
+                <h2>助手设置</h2>
+                <p>配置智能分流服务与各业务客服专员的连接参数，保存后立即生效。密钥留空保存将保持原值不变。</p>
+              </div>
+              <div class="config-header-actions">
+                <button id="btnResetAll" class="btn btn-subtle" type="button">全部恢复默认</button>
+                <button id="btnSaveAll" class="btn btn-primary" type="button">保存全部设置</button>
+              </div>
+            </div>
+
+            <!-- 智能分流配置卡片 -->
+            <section class="cfg-card cfg-card-jev" data-role="jev">
+              <div class="cfg-card-head">
+                <div>
+                  <div class="cfg-badge badge-jev">问题分流</div>
+                  <h3>智能分流模型</h3>
+                  <p>自动识别用户问题是否与购物相关，并精准分配至对应的专业客服。</p>
+                </div>
+                <div class="cfg-card-actions">
+                  <button class="btn btn-subtle btn-test" type="button" data-role="jev">测试连接</button>
+                  <button class="btn btn-subtle btn-reset" type="button" data-role="jev">恢复默认</button>
+                  <button class="btn btn-primary btn-save-one" type="button" data-role="jev">保存</button>
+                </div>
+              </div>
+
+              <div class="cfg-grid">
+                <label class="field field-span-2">
+                  <span>接口地址</span>
+                  <input id="jev_endpoint" type="url" placeholder="https://..." />
+                </label>
+
+                <label class="field">
+                  <span>模型名称</span>
+                  <input id="jev_model" type="text" />
+                </label>
+
+                <label class="field">
+                  <span>访问密钥 <em id="jev_key_status" class="key-hint"></em></span>
+                  <div class="key-row">
+                    <input id="jev_api_key" type="password" placeholder="留空则保持当前密钥不变" autocomplete="new-password" />
+                    <label class="clear-key-toggle">
+                      <input id="jev_clear_key" type="checkbox" /> 清空
+                    </label>
+                  </div>
+                </label>
+
+                <label class="field">
+                  <span>请求超时（秒）</span>
+                  <input id="jev_timeout_sec" type="number" min="2" max="120" step="1" />
+                </label>
+
+                <label class="field">
+                  <span>参考上下文轮数</span>
+                  <input id="jev_history_rounds" type="number" min="0" max="10" step="1" />
+                </label>
+              </div>
+
+              <details class="advanced-box">
+                <summary>分流判定规则设置</summary>
+                <div class="cfg-grid">
+                  <label class="field field-span-2">
+                    <span>分流总说明</span>
+                    <textarea id="jev_route_instructions" rows="3"></textarea>
+                  </label>
+                  <label class="field field-span-2">
+                    <span>非购物判定标准</span>
+                    <textarea id="jev_non_shopping_criteria" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>售前判定标准</span>
+                    <textarea id="jev_presale_criteria" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>售后判定标准</span>
+                    <textarea id="jev_aftersale_criteria" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>物流判定标准</span>
+                    <textarea id="jev_logistics_criteria" rows="2"></textarea>
+                  </label>
+                  <label class="field">
+                    <span>退换货判定标准</span>
+                    <textarea id="jev_return_exchange_criteria" rows="2"></textarea>
+                  </label>
+                </div>
+              </details>
+
+              <div id="status_jev" class="test-status hidden"></div>
+            </section>
+
+            <!-- 4 个专业客服配置卡片容器 -->
+            <div id="agentConfigContainer" class="agent-config-list"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
